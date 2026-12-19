@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus — Finance & Task Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-info">
+          <span class="brand-name">Nexus</span>
+          <span class="brand-tag">v1.0 • Pro</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="finance">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Cashflow</span>
+        </button>
+        <button class="nav-item" data-tab="tasks">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span>Tasks</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="theme-btn" title="Toggle theme">
+          <span class="theme-icon">☀️</span>
+          <span class="theme-label">Switch Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Workspace Overview</h1>
+          <p class="page-subtitle">Track financial liquidity and project milestones in real-time.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-indicator"><span class="dot"></span> System Live</span>
+          <div class="user-avatar">RM</div>
+        </div>
+      </header>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card accent-balance">
+          <div class="kpi-header">
+            <span>Net Balance</span>
+            <span class="badge positive">+14.2%</span>
+          </div>
+          <div class="kpi-value" id="netBalance">$0.00</div>
+          <p class="kpi-caption">Available liquid assets</p>
+        </div>
+
+        <div class="kpi-card accent-income">
+          <div class="kpi-header">
+            <span>Total Inflow</span>
+            <span class="badge in">Revenue</span>
+          </div>
+          <div class="kpi-value" id="totalIncome">$0.00</div>
+          <p class="kpi-caption">This cycle's total revenue</p>
+        </div>
+
+        <div class="kpi-card accent-expense">
+          <div class="kpi-header">
+            <span>Total Outflow</span>
+            <span class="badge out">Spend</span>
+          </div>
+          <div class="kpi-value" id="totalExpense">$0.00</div>
+          <p class="kpi-caption">Operational expenditure</p>
+        </div>
+
+        <div class="kpi-card accent-tasks">
+          <div class="kpi-header">
+            <span>Tasks Done</span>
+            <span class="badge" id="taskCompletionBadge">0 / 0</span>
+          </div>
+          <div class="kpi-value" id="taskRate">0%</div>
+          <p class="kpi-caption">Sprints completion rate</p>
+        </div>
+      </section>
+
+      <!-- Dual Column: Cashflow & Tasks -->
+      <div class="workspace-grid">
+        <!-- Finance Panel -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Transaction Ledger</h2>
+              <p class="panel-subtitle">Log and monitor cash movements</p>
+            </div>
+            <button class="btn-primary" id="openTransactionModal">+ Add Entry</button>
+          </div>
+
+          <!-- Transaction Form Modal / Box -->
+          <form id="transactionForm" class="entry-form">
+            <div class="form-row">
+              <input type="text" id="txDescription" placeholder="Description (e.g., Client Retainer, AWS hosting)" required />
+              <input type="number" id="txAmount" placeholder="Amount ($)" step="0.01" min="0.01" required />
+            </div>
+            <div class="form-row">
+              <select id="txType">
+                <option value="income">Inflow (Income)</option>
+                <option value="expense">Outflow (Expense)</option>
+              </select>
+              <select id="txCategory">
+                <option value="Contract">Client Contract</option>
+                <option value="Software">Software & Hosting</option>
+                <option value="Marketing">Growth & Ads</option>
+                <option value="Operations">Operations</option>
+              </select>
+              <button type="submit" class="btn-submit">Record</button>
+            </div>
+          </form>
+
+          <div class="list-container">
+            <ul id="transactionList" class="data-list">
+              <!-- Dynamically inserted by JS -->
+            </ul>
+            <div id="txEmptyState" class="empty-state">No transactions recorded yet.</div>
+          </div>
+        </section>
+
+        <!-- Task Tracker Panel -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Sprint Deliverables</h2>
+              <p class="panel-subtitle">High-priority operational roadmap</p>
+            </div>
+          </div>
+
+          <!-- Task Form -->
+          <form id="taskForm" class="entry-form task-input-row">
+            <input type="text" id="taskTitle" placeholder="Add deliverable (e.g. Deploy staging API)..." required />
+            <select id="taskPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <button type="submit" class="btn-submit">Add Task</button>
+          </form>
+
+          <div class="list-container">
+            <ul id="taskList" class="data-list task-items">
+              <!-- Dynamically inserted by JS -->
+            </ul>
+            <div id="taskEmptyState" class="empty-state">No deliverables in queue.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
